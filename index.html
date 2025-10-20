@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Найди жирафа</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  text-align: center;
+
+  /* Фон на всю страницу */
+  background-image: url("https://media.istockphoto.com/id/1348191041/ru/%D0%B2%D0%B5%D0%BA%D1%82%D0%BE%D1%80%D0%BD%D0%B0%D1%8F/%D0%B4%D0%B8%D0%BA%D0%B0%D1%8F-%D0%BF%D1%80%D0%B8%D1%80%D0%BE%D0%B4%D0%B0-%D0%B2%D0%B5%D0%BA%D1%82%D0%BE%D1%80%D0%BD%D1%8B%D0%B9-%D0%B0%D1%84%D1%80%D0%B8%D0%BA%D0%B0%D0%BD%D1%81%D0%BA%D0%B8%D0%B9-%D0%BF%D0%B5%D0%B9%D0%B7%D0%B0%D0%B6-%D0%B2-%D0%BF%D0%BB%D0%BE%D1%81%D0%BA%D0%BE%D0%BC-%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D1%8F%D1%88%D0%BD%D0%BE%D0%BC-%D1%81%D1%82%D0%B8%D0%BB%D0%B5.jpg?s=612x612&w=0&k=20&c=UvYTsf9jeh8NcxaGd4ER7urEf5sL4EF12gzJlJuMmT0=");
+  background-size: cover; /* растянуть на всю страницу */
+  background-position: center;
+  background-attachment: fixed; /* фиксированный фон при прокрутке */
+}
+
+/* Полупрозрачная панель сверху для текста и кнопки */
+.top-info {
+  margin-top: 20px;
+  background: rgba(255, 255, 255, 0.8); /* прозрачная подложка */
+  display: inline-block;
+  padding: 15px 30px;
+  border-radius: 10px;
+}
+
+.tries {
+  font-size: 20px;
+  margin: 5px 0;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  font-size: 18px;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin: 5px 0;
+}
+
+h2 {
+  margin: 10px 0;
+}
+
+/* Галерея карточек */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  max-width: 600px;
+  margin: 20px auto;
+  perspective: 1000px; /* для 3D эффекта переворота */
+}
+
+/* Карточка */
+.card {
+  width: 100%;
+  height: 150px;
+  position: relative;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.6s;
+}
+
+/* Фронт (черный блок) */
+.card .front {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: black;
+  backface-visibility: hidden;
+  border-radius: 8px;
+}
+
+/* Задняя сторона (картинка) */
+.card .back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  transform: rotateY(180deg);
+  border-radius: 8px;
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* Перевернутая карточка */
+.card.flipped {
+  transform: rotateY(180deg);
+}
+</style>
+</head>
+<body>
+
+<div class="top-info">
+  <div class="tries">Осталось попыток: <span id="tries">3</span></div>
+  <button class="btn" onclick="resetGame()">Продолжить</button>
+  <h2>Найди жирафа 🦒</h2>
+</div>
+
+<div class="gallery">
+  <div class="card" data-animal="none">
+    <div class="front"></div>
+    <div class="back"><img src="https://farm3.static.flickr.com/2781/4297446094_ecd6157bc4_b.jpg" alt=""></div>
+  </div>
+  <div class="card" data-animal="none">
+    <div class="front"></div>
+    <div class="back"><img src="https://img.freepik.com/free-photo/vertical-selective-focus-gemsbok-captured-desert_181624-6399.jpg?semt=ais_hybrid&w=740&q=80" alt=""></div>
+  </div>
+  <div class="card" data-animal="none">
+    <div class="front"></div>
+    <div class="back"><img src="https://www.shkolazhizni.ru/img/content/i221/221329_big.jpg" alt=""></div>
+  </div>
+  <div class="card" data-animal="giraffe">
+    <div class="front"></div>
+    <div class="back"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTSXhKNhiM57b-dvCYEYtTCoiMAPu9-hheTSg&s" alt="Жираф"></div>
+  </div>
+  <div class="card" data-animal="none">
+    <div class="front"></div>
+    <div class="back"><img src="https://st2.depositphotos.com/5919588/11946/i/450/depositphotos_119464816-stock-photo-elephant-in-the-savannah-in.jpg" alt=""></div>
+  </div>
+  <div class="card" data-animal="none">
+    <div class="front"></div>
+    <div class="back"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTEaI_WEWseixoWSvYdZvnFEsjVo6cXb57Otg&s" alt=""></div>
+  </div>
+</div>
+
+<script>
+let tries = 3;
+let gameStarted = false;
+let gameOver = false;
+
+const triesDisplay = document.getElementById('tries');
+const gallery = document.querySelector('.gallery');
+const cards = document.querySelectorAll('.card');
+
+// Открываем все карты при загрузке
+window.onload = showAllCards;
+
+// ==== Основные функции ====
+
+function showAllCards() {
+  cards.forEach(c => c.classList.add('flipped'));
+}
+
+function hideAllCards() {
+  cards.forEach(c => c.classList.remove('flipped'));
+}
+
+function endGame(message) {
+  alert(message);
+  showAllCards();
+  gameOver = true;
+}
+
+function shuffleCards() {
+  Array.from(cards)
+    .sort(() => Math.random() - 0.5)
+    .forEach(card => gallery.appendChild(card));
+}
+
+function handleClick(card) {
+  if (!gameStarted || gameOver || card.classList.contains('flipped') || tries <= 0) return;
+
+  card.classList.add('flipped');
+  const animal = card.getAttribute('data-animal');
+
+  if (animal === 'giraffe') {
+    endGame('Поздравляем! Ты нашел жирафа 🦒 Ты победил! 🏆');
+  } else {
+    tries--;
+    triesDisplay.textContent = tries;
+    if (tries === 0) endGame('Попытки закончились! Игра окончена.');
+  }
+
+
+
+}
+
+// ==== Игровые события ====
+
+cards.forEach(card => card.addEventListener('click', () => handleClick(card)));
+
+function resetGame() {
+  tries = 3;
+  gameStarted = true;
+  gameOver = false;
+  triesDisplay.textContent = tries;
+
+  shuffleCards();
+  hideAllCards();
+}
+</script>
+
+</body>
+</html>
